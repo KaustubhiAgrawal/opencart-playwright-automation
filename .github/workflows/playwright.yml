@@ -1,10 +1,14 @@
 name: OpenCart Playwright Tests
 
 on:
-  pull_request:          # runs on every pull request -> early feedback
-  workflow_dispatch:     # lets you start it manually (also runs the long e2e tests)
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * *'
 
-concurrency:             # a new push cancels the older run of the same branch
+concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
@@ -31,8 +35,8 @@ jobs:
         env:
           BASE_URL: ${{ vars.BASE_URL || 'https://naveenautomationlabs.com/opencart' }}
 
-      - name: Run e2e checkout tests (manual runs only)
-        if: github.event_name == 'workflow_dispatch'
+      - name: Run e2e checkout tests (manual and nightly runs)
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
         run: pytest -m e2e --html=report-e2e.html --self-contained-html
         env:
           BASE_URL: ${{ vars.BASE_URL || 'https://naveenautomationlabs.com/opencart' }}
