@@ -1,0 +1,8 @@
+[
+  {"id": "wrong_password", "email": "__REGISTERED__", "password": "WrongPass1",
+   "message": "No match for E-Mail Address and/or Password"},
+  {"id": "unknown_user", "email": "nobody_xyz_123@example.com", "password": "Test@12345",
+   "message": "No match for E-Mail Address and/or Password"},
+  {"id": "empty_credentials", "email": "", "password": "",
+   "message": "No match for E-Mail Address and/or Password"}
+]

@@ -1,0 +1,6 @@
+[
+  {"term": "iPhone",  "expected": "iPhone"},
+  {"term": "MacBook", "expected": "MacBook"},
+  {"term": "iMac",    "expected": "iMac"},
+  {"term": "Samsung", "expected": "Samsung"}
+]

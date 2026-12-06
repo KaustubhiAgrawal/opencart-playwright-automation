@@ -1,0 +1,7 @@
+{
+  "base_url": "https://naveenautomationlabs.com/opencart",
+  "password": "Test@12345",
+  "block_images": true,
+  "action_timeout_ms": 15000,
+  "step_timeout_ms": 20000
+}

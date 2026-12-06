@@ -1,0 +1,16 @@
+[
+  {"id": "missing_first_name", "overrides": {"first_name": ""},
+   "message": "First Name must be between 1 and 32 characters!"},
+  {"id": "missing_last_name", "overrides": {"last_name": ""},
+   "message": "Last Name must be between 1 and 32 characters!"},
+  {"id": "invalid_email", "overrides": {"email": "not-an-email"},
+   "message": "E-Mail Address does not appear to be valid!"},
+  {"id": "short_telephone", "overrides": {"telephone": "1"},
+   "message": "Telephone must be between 3 and 32 characters!"},
+  {"id": "short_password", "overrides": {"password": "ab"}, "confirm": "ab",
+   "message": "Password must be between 4 and 20 characters!"},
+  {"id": "password_mismatch", "confirm": "Different@123",
+   "message": "Password confirmation does not match password!"},
+  {"id": "privacy_policy_not_accepted", "agree": false,
+   "message": "You must agree to the Privacy Policy!"}
+]
