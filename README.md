@@ -60,3 +60,8 @@ Open a trace:  playwright show-trace test-results/<test-folder>/trace.zip
       pytest tests/test_checkout.py --headed --slowmo 800 -k guest
 - Demo sites are shared and sometimes slow or down. Retry later, or run your own OpenCart locally
   and point BASE_URL at it.
+
+
+# Title
+## Title
+![CI](https://github.com/KaustubhiAgrawal/opencart-playwright-automation/actions/workflows/playwright.yml/badge.svg)

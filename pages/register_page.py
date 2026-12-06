@@ -30,7 +30,10 @@ class RegisterPage(BasePage):
         if agree:
             p.locator(self.AGREE).check()
 
-    def register(self, user, confirm_password=None, agree=True):
+    def register(self, user, confirm_password=None, agree=True, skip_browser_validation=False):
         self.log.info("Register %s", user["email"])
         self.fill_form(user, confirm_password, agree)
+        if skip_browser_validation:
+            # let the SERVER validate (that is what we are testing), not the browser tooltip
+            self.page.locator("#content form").evaluate("form => form.setAttribute('novalidate', '')")
         self.page.locator(self.CONTINUE).click()

@@ -21,8 +21,7 @@ def test_register_new_user_successfully(page):
 def test_registration_validation_messages(page, case):
     user = {**new_user(settings.password), **case.get("overrides", {})}
     register = RegisterPage(page).open()
-    register.register(user, confirm_password=case.get("confirm"), agree=case.get("agree", True))
-
+    register.register(user, confirm_password=case.get("confirm"),agree=case.get("agree", True), skip_browser_validation=True)
     expect(page.locator(".text-danger, .alert-danger").first).to_be_visible()
     errors = register.error_texts()
     assert any(case["message"] in text for text in errors), f"Expected '{case['message']}' in {errors}"
