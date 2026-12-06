@@ -1,5 +1,5 @@
 import re
-
+import uuid
 import pytest
 from playwright.sync_api import expect
 
@@ -9,6 +9,12 @@ from utils.data_loader import load_json
 
 INVALID_LOGINS = load_json("login_data.json")
 
+def email_for(case, registered_user):
+    if case["email"] == "__REGISTERED__":
+        return registered_user["email"]
+    if case["email"] == "__RANDOM__":
+        return f"nobody_{uuid.uuid4().hex[:8]}@example.com"   # unique every run: avoids the lockout
+    return case["email"]
 
 @pytest.mark.smoke
 def test_valid_login_then_logout(page, registered_user):
@@ -24,7 +30,7 @@ def test_valid_login_then_logout(page, registered_user):
 @pytest.mark.regression
 @pytest.mark.parametrize("case", INVALID_LOGINS, ids=[c["id"] for c in INVALID_LOGINS])
 def test_invalid_login_is_rejected(page, registered_user, case):
-    email = registered_user["email"] if case["email"] == "__REGISTERED__" else case["email"]
+    email = email_for(case, registered_user)
     login = LoginPage(page).open()
     login.login(email, case["password"])
 

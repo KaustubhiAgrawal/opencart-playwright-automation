@@ -56,7 +56,7 @@ class CartPage(BasePage):
 
     @property
     def empty_message(self):
-        return self.page.get_by_text(self.EMPTY_MESSAGE)
+        return self.page.locator("#content").get_by_text(self.EMPTY_MESSAGE)
 
     def proceed_to_checkout(self):
         self.page.locator("#content .buttons a.btn-primary").click()
